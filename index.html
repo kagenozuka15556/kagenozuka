@@ -1,0 +1,41 @@
+<<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>kagenozuka Hub</title>
+    <style>
+        body { background-color: #0b0914; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
+        .box { background: #161224; padding: 20px; border-radius: 12px; display: inline-block; width: 320px; border: 1px solid #ff3333; }
+        input, button { width: 90%; padding: 10px; margin: 5px 0; border-radius: 6px; border: none; font-weight: bold; }
+        .btn-main { background: #b30000; color: white; cursor: pointer; }
+        .hidden { display: none; }
+        textarea { width: 90%; height: 100px; background: #000; color: #0f0; border-radius: 6px; padding: 10px; border: 1px solid #333; font-size: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>kagenozuka Hub</h2>
+        <div id="key-section">
+            <input type="text" id="userKey" placeholder="ใส่คีย์...">
+            <button class="btn-main" onclick="checkKey()">ปลดล็อก</button>
+        </div>
+        <div id="script-section" class="hidden">
+            <textarea id="scriptText" readonly>-- สคริปต์ Kagenozuka อัปเดตล่าสุด
+print("kagenozuka loaded!")</textarea>
+            <button class="btn-main" onclick="copyScript()">คัดลอกสคริปต์</button>
+        </div>
+    </div>
+    <script>
+        function checkKey() {
+            if(document.getElementById("userKey").value === "zuka1234") {
+                document.getElementById("key-section").style.display = "none";
+                document.getElementById("script-section").style.display = "block";
+            } else { alert("คีย์ผิด!"); }
+        }
+        function copyScript() {
+            navigator.clipboard.writeText(document.getElementById("scriptText").value);
+            alert("คัดลอกแล้ว!");
+        }
+    </script>
+</body>
+</html>
